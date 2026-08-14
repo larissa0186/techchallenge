@@ -1,59 +1,163 @@
 @model IEnumerable<TechChallenge.Professor>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Professores";
 }
 
-<h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Email)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Especialidade)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataContratacao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Ativo)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Email)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Especialidade)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataContratacao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Ativo)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<div class="container mt-5">
+
+    <div class="cabecalho-pagina">
+
+        <h1 class="titulo-lista">
+            👨‍🏫 Professores
+        </h1>
+
+        <p class="subtitulo">
+            Gerencie os professores cadastrados no TechChallenge
+        </p>
+
+    </div>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <span class="contador">
+            Total: @Model.Count() professores
+        </span>
+
+
+        <a asp-action="Create" class="btn-novo">
+            ➕ Novo Professor
+        </a>
+
+    </div>
+
+
+
+    <div class="tabela-card">
+
+        <table class="table tabela-professor">
+
+            <thead>
+
+                <tr>
+
+                    <th>Nome</th>
+
+                    <th>Email</th>
+
+                    <th>Especialidade</th>
+
+                    <th>Contratação</th>
+
+                    <th>Status</th>
+
+                    <th>Ações</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            @foreach (var item in Model)
+            {
+
+                <tr>
+
+                    <td>
+                        <div class="nome-professor">
+
+                            <div class="icone-professor">
+                                👨‍🏫
+                            </div>
+
+                            <strong>
+                                @item.Nome
+                            </strong>
+
+                        </div>
+                    </td>
+
+
+                    <td>
+                        @item.Email
+                    </td>
+
+
+                    <td>
+
+                        <span class="especialidade">
+                            @item.Especialidade
+                        </span>
+
+                    </td>
+
+
+                    <td>
+                        @item.DataContratacao.ToString("dd/MM/yyyy")
+                    </td>
+
+
+                    <td>
+
+                        @if(item.Ativo)
+                        {
+                            <span class="status ativo">
+                                ● Ativo
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="status inativo">
+                                ● Inativo
+                            </span>
+                        }
+
+                    </td>
+
+
+                    <td>
+
+                        <div class="acoes">
+
+                            <a asp-action="Edit" 
+                               asp-route-id="@item.Id"
+                               class="btn-acao editar">
+                                ✏️
+                            </a>
+
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn-acao detalhes">
+                                🔎
+                            </a>
+
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn-acao excluir">
+                                🗑️
+                            </a>
+
+                        </div>
+
+                    </td>
+
+
+                </tr>
+
+            }
+
+            </tbody>
+
+
+        </table>
+
+    </div>
+
+
+</div>

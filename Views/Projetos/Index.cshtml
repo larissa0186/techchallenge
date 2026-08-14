@@ -1,77 +1,145 @@
 @model IEnumerable<TechChallenge.Models.Projeto>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Projetos";
 }
 
-<h1>Index</h1>
+<div class="container mt-5">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Descricao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataInicio)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataFim)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Pontuacao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Professor)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Categoria)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Equipe)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descricao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataInicio)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataFim)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Pontuacao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Professor.Email)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Categoria.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Equipe.Nome)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <h1 class="titulo-lista">🚀 Projetos</h1>
+
+
+    <div class="text-center mb-4">
+        <a asp-action="Create" class="btn-novo">
+            + Novo Projeto
+        </a>
+    </div>
+
+
+    <div class="tabela-card">
+
+        <table class="table tabela-professor">
+
+            <thead>
+                <tr>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nome)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descricao)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.DataInicio)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.DataFim)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Pontuacao)
+                    </th>
+
+                    <th>
+                        Professor
+                    </th>
+
+                    <th>
+                        Categoria
+                    </th>
+
+                    <th>
+                        Equipe
+                    </th>
+
+                    <th>
+                        Ações
+                    </th>
+
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+            @foreach (var item in Model)
+            {
+
+                <tr>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nome)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descricao)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DataInicio)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DataFim)
+                    </td>
+
+
+                    <td>
+                        <span class="pontuacao">
+                            ⭐ @Html.DisplayFor(modelItem => item.Pontuacao)
+                        </span>
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Professor.Email)
+                    </td>
+
+
+                    <td>
+                        <span class="categoria">
+                            @Html.DisplayFor(modelItem => item.Categoria.Nome)
+                        </span>
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Equipe.Nome)
+                    </td>
+
+
+                    <td>
+
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="acao editar">
+                            ✏ Editar
+                        </a>
+
+
+                        <a asp-action="Details" asp-route-id="@item.Id" class="acao detalhes">
+                            🔎 Detalhes
+                        </a>
+
+
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="acao excluir">
+                            🗑 Excluir
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

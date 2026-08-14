@@ -1,31 +1,170 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Placeholder */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+
+/* ===========================
+   TEMA LILÁS - TECHCHALLENGE
+=========================== */
+
+body {
+    background: linear-gradient(135deg, #f8f0ff, #efe2ff);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg, #6f42c1, #8b5cf6) !important;
+    box-shadow: 0 4px 12px rgba(111, 66, 193, 0.3);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #f3e8ff !important;
+}
+
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(111, 66, 193, 0.15);
+}
+
+.card-header {
+    background: #6f42c1 !important;
+    color: white !important;
+    font-weight: bold;
+    border-radius: 18px 18px 0 0 !important;
+}
+
+
+/* Botões */
+.btn-primary {
+    background: #7b2cbf;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #5a189a;
+}
+
+.btn-danger {
+    border-radius: 10px;
+}
+
+.btn-success {
+    border-radius: 10px;
+}
+
+
+/* Inputs */
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 2px solid #d9c2ff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #7b2cbf;
+    box-shadow: 0 0 8px rgba(123, 44, 191, .3);
+}
+
+
+/* Tabelas */
+.table {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #6f42c1;
+    color: white;
+}
+
+.table tbody tr:hover {
+    background: #f3e8ff;
+}
+
+
+/* Títulos */
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-weight: 700;
+}
+
+
+/* Alertas */
+.alert-success {
+    border-radius: 12px;
+}
+
+.alert-danger {
+    border-radius: 12px;
+}
+
+
+/* Footer */
+.footer {
+    background: #6f42c1;
+    color: white !important;
+    text-align: center;
+    padding: 15px;
+}
+
+.footer strong {
+    color: #ffd6ff;
 }

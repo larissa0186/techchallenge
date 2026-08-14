@@ -1,19 +1,128 @@
 ﻿@{
-    ViewData["Title"] = "TechChallenge";
-    var teste = "Ola, bem vindo";
+    ViewData["Title"] = "Home";
 }
 
-<div class="container text-center mt-5">
-    <h1 class="display-4 fw-bold">@teste</h1>
-    <p class="lead text-muted">Plataforma de Projetos e Inovação Estudantil</p>
 
-    <hr class="my-4"/>
+<div class="container">
 
-    <p class="fs-5">O lugar onde suas ideias viram projetos reais</p>
+    <!-- Banner principal -->
+    <div class="text-center p-5 rounded-4 shadow-lg mt-4"
+         style="background: linear-gradient(135deg,#6f42c1,#9d4edd); color:white;">
 
-    <ul class="list-unstyled mt-4 fs-5">
-        <li>✅ Crie equipes e projetos</li>
-        <li>✅ Participe de desafios</li>
-        <li>✅ Ganhe pontos e suba no ranking</li>
-    </ul>
+        <h1 class="display-3 fw-bold"
+            style="color:white !important;
+                   text-shadow:2px 2px 10px rgba(0,0,0,0.35);
+                   letter-spacing:1px;">
+            🚀 TechChallenge
+        </h1>
+
+        <p class="lead mt-3">
+            O lugar onde suas ideias viram projetos reais.
+        </p>
+
+        <hr class="my-4">
+
+        <p class="fs-5">
+            Desenvolva habilidades, participe de desafios e trabalhe em equipe.
+        </p>
+
+
+        <div class="mt-4">
+
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="btn btn-light btn-lg me-2 rounded-3">
+                Criar Conta
+            </a>
+
+
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="btn btn-outline-light btn-lg rounded-3">
+                Entrar
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Cards -->
+    <div class="row mt-5 justify-content-center">
+
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-lg h-100 border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <h1>👥</h1>
+
+                    <h4 class="mt-3" style="color:#6f42c1;">
+                        Equipes
+                    </h4>
+
+                    <p>
+                        Monte equipes e desenvolva projetos colaborativos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-lg h-100 border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <h1>🏆</h1>
+
+                    <h4 class="mt-3" style="color:#6f42c1;">
+                        Desafios
+                    </h4>
+
+                    <p>
+                        Participe de desafios e aumente sua pontuação.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-lg h-100 border-0 rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <h1>📈</h1>
+
+                    <h4 class="mt-3" style="color:#6f42c1;">
+                        Ranking
+                    </h4>
+
+                    <p>
+                        Acompanhe seu desempenho e evolua constantemente.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
 </div>

@@ -1,53 +1,118 @@
 @model IEnumerable<TechChallenge.Models.Equipe>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Equipes";
 }
 
-<h1>Index</h1>
+<div class="container mt-5">
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Nome)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Descricao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataCriacao)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Ativa)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Nome)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Descricao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataCriacao)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Ativa)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <h1 class="titulo-lista">👥 Equipes</h1>
+
+
+    <div class="text-center mb-4">
+        <a asp-action="Create" class="btn-novo">
+            + Nova Equipe
+        </a>
+    </div>
+
+
+    <div class="tabela-card">
+
+        <table class="table tabela-professor">
+
+            <thead>
+                <tr>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Nome)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descricao)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.DataCriacao)
+                    </th>
+
+                    <th>
+                        @Html.DisplayNameFor(model => model.Ativa)
+                    </th>
+
+                    <th>
+                        Ações
+                    </th>
+
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+            @foreach (var item in Model)
+            {
+
+                <tr>
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nome)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descricao)
+                    </td>
+
+
+                    <td>
+                        @Html.DisplayFor(modelItem => item.DataCriacao)
+                    </td>
+
+
+                    <td>
+
+                        @if(item.Ativa)
+                        {
+                            <span class="ativo-sim">
+                                Ativa
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="ativo-nao">
+                                Inativa
+                            </span>
+                        }
+
+                    </td>
+
+
+                    <td>
+
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="acao editar">
+                            ✏ Editar
+                        </a>
+
+
+                        <a asp-action="Details" asp-route-id="@item.Id" class="acao detalhes">
+                            🔎 Detalhes
+                        </a>
+
+
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="acao excluir">
+                            🗑 Excluir
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
