@@ -1,0 +1,62 @@
+@model Microsoft.AspNetCore.Identity.IdentityRole
+
+@{
+    ViewData["Title"] = "Editar Role";
+}
+
+<div class="admin-container">
+
+    <div class="form-card">
+
+        <h1 class="admin-title">
+            ✏️ Editar Role
+        </h1>
+
+        <p class="admin-subtitle">
+            Altere o nome do perfil.
+        </p>
+
+        <form asp-action="EditarRole"
+              method="post">
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Id" />
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Nome do Perfil
+                </label>
+
+                <input type="text"
+                       name="nome"
+                       value="@Model.Name"
+                       class="form-control"
+                       required />
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit"
+                        class="admin-button">
+                    💾 Salvar Alterações
+                </button>
+
+                <a asp-action="Roles"
+                   class="admin-secondary-button">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

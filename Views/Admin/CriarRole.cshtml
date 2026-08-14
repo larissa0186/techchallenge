@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Nova Role";
+}
+
+<div class="admin-container">
+
+    <div class="form-card">
+
+        <h1 class="admin-title">
+            🛡️ Nova Role
+        </h1>
+
+        <p class="admin-subtitle">
+            Crie um novo perfil de acesso.
+        </p>
+
+        <form asp-action="CriarRole"
+              method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Nome do Perfil
+                </label>
+
+                <input type="text"
+                       name="nome"
+                       class="form-control"
+                       placeholder="Ex: Professor"
+                       required />
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit"
+                        class="admin-button">
+                    💾 Criar Role
+                </button>
+
+                <a asp-action="Roles"
+                   class="admin-secondary-button">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

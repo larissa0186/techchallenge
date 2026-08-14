@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Administração";
+}
+
+<div class="admin-container">
+
+    <h1 class="admin-title">
+        ⚙️ Painel Administrativo
+    </h1>
+
+    <p class="admin-subtitle">
+        Gerencie os usuários e perfis do TechChallenge
+    </p>
+
+    <div class="admin-cards">
+
+        <div class="admin-card">
+
+            <div class="admin-icon">
+                👥
+            </div>
+
+            <h2>
+                Usuários
+            </h2>
+
+            <p>
+                Cadastre, visualize, edite,
+                altere perfis e remova usuários.
+            </p>
+
+            <a asp-controller="Admin"
+               asp-action="Usuarios"
+               class="admin-button">
+                👥 Gerenciar Usuários
+            </a>
+
+        </div>
+
+        <div class="admin-card">
+
+            <div class="admin-icon">
+                🛡️
+            </div>
+
+            <h2>
+                Perfis
+            </h2>
+
+            <p>
+                Crie, visualize, edite
+                e remova os perfis do sistema.
+            </p>
+
+            <a asp-controller="Admin"
+               asp-action="Roles"
+               class="admin-button">
+                🛡️ Gerenciar Perfis
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

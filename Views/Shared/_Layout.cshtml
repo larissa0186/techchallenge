@@ -1,130 +1,290 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 <head>
+
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - TechChallenge</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - TechChallenge
+    </title>
 
     <script type="importmap"></script>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/TechChallenge.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/TechChallenge.styles.css"
+          asp-append-version="true" />
+
 </head>
 
 <body>
 
-<header>
+    <header>
 
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm border-bottom shadow mb-3"
-         style="background: linear-gradient(90deg,#6f42c1,#9d4edd);">
+        <nav class="navbar navbar-expand-sm tech-navbar">
 
-        <div class="container-fluid">
+            <div class="container-fluid">
 
-            <a class="navbar-brand fw-bold"
-               style="color:white !important;font-size:24px;"
-               asp-area=""
-               asp-controller="Home"
-               asp-action="Index">
-                🚀 TechChallenge
-            </a>
+                <a class="navbar-brand tech-logo"
+                   asp-controller="Home"
+                   asp-action="Index">
 
-            <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target=".navbar-collapse"
-                    aria-controls="navbarSupportedContent"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
+                    💜 TechChallenge
 
-                <span class="navbar-toggler-icon"></span>
+                </a>
 
-            </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal"
+                        aria-expanded="false"
+                        aria-label="Abrir menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div id="menuPrincipal"
+                     class="navbar-collapse collapse">
+
                     <ul class="navbar-nav flex-grow-1">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Tech" asp-action="Index">Home</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Tech"
+                               asp-action="Index">
+
+                                🏠 Home
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Tech" asp-action="About">Sobre</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Tech"
+                               asp-action="About">
+
+                                ℹ️ Sobre
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Tech" asp-action="Contact">Contato</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Tech"
+                               asp-action="Contact">
+
+                                📞 Contato
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Tech" asp-action="Dashboard">Dashboard</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Tech"
+                               asp-action="Dashboard">
+
+                                📊 Dashboard
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Alunos" asp-action="Index">Alunos</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Alunos"
+                               asp-action="Index">
+
+                                🎓 Alunos
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Categorias" asp-action="Index">Categorias</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Categorias"
+                               asp-action="Index">
+
+                                📂 Categorias
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Professores" asp-action="Index">Professores</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Professores"
+                               asp-action="Index">
+
+                                👨‍🏫 Professores
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Equipes" asp-action="Index">Equipes</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Equipes"
+                               asp-action="Index">
+
+                                👥 Equipes
+
+                            </a>
+
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Projetos" asp-action="Index">Projetos</a>
+
+                            <a class="nav-link tech-link"
+                               asp-controller="Projetos"
+                               asp-action="Index">
+
+                                🚀 Projetos
+
+                            </a>
+
                         </li>
+
+                        @if (User.Identity?.IsAuthenticated == true &&
+                             User.IsInRole("Admin"))
+                        {
+
+                            <li class="nav-item">
+
+                                <a class="nav-link admin-menu"
+                                   asp-controller="Admin"
+                                   asp-action="Index">
+
+                                    ⚙️ Administração
+
+                                </a>
+
+                            </li>
+
+                        }
+
                     </ul>
-                    
-                                   <!-- Incorpora o trecho de Login / Logout -->
-                <partial name="_LoginPartial" />
+
+                    <div class="login-area">
+
+                        <partial name="_LoginPartial" />
+
+                    </div>
+
+                </div>
 
             </div>
-        </div>
-    </nav>
-</header>
 
-<div class="container">
-    <main role="main" class="pb-3">
+        </nav>
 
-        <div class="container mt-2">
+    </header>
 
-            @if (TempData["Success"] != null)
-            {
-                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
-                    @TempData["Success"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            }
+    <div class="container">
 
-            @if (TempData["Error"] != null)
-            {
-                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
-                    @TempData["Error"]
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            }
+        <main role="main" class="pb-3">
 
-        </div>
+            <div class="container mt-3">
 
-        @RenderBody()
+                @if (TempData["Success"] != null)
+                {
 
-    </main>
-</div>
+                    <div class="alert alert-success alert-dismissible fade show"
+                         role="alert">
 
-<footer class="footer mt-5 py-4">
-    <div class="container text-center">
-        <h5 class="mb-2">💜 TechChallenge</h5>
+                        <strong>Sucesso!</strong>
+                        @TempData["Success"]
 
-        <p class="mb-1">
-            Sistema de Gerenciamento Acadêmico
-        </p>
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
 
-        <small>
-            © 2026 - Desenvolvido por <strong>Larissa 💜</strong>
-        </small>
+                    </div>
+
+                }
+
+                @if (TempData["Error"] != null)
+                {
+
+                    <div class="alert alert-danger alert-dismissible fade show"
+                         role="alert">
+
+                        <strong>Atenção!</strong>
+                        @TempData["Error"]
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+
+                    </div>
+
+                }
+
+            </div>
+
+            @RenderBody()
+
+        </main>
+
     </div>
-</footer>
 
-<script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-<script src="~/js/site.js" asp-append-version="true"></script>
+    <footer class="footer mt-5 py-4">
 
-@await RenderSectionAsync("Scripts", required: false)
+        <div class="container text-center">
+
+            <h5 class="mb-2">
+                💜 TechChallenge
+            </h5>
+
+            <p class="mb-1">
+                Sistema de Gerenciamento Acadêmico
+            </p>
+
+            <small>
+                © 2026 - Desenvolvido por
+                <strong>Larissa 💜</strong>
+            </small>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true">
+    </script>
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false)
+
 </body>
+
 </html>

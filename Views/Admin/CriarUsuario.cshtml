@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Novo Usuário";
+}
+
+<div class="admin-container">
+
+    <div class="form-card">
+
+        <h1 class="admin-title">
+            👤 Novo Usuário
+        </h1>
+
+        <p class="admin-subtitle">
+            Cadastre um novo usuário no sistema.
+        </p>
+
+        <form asp-action="CriarUsuario"
+              method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    E-mail
+                </label>
+
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="Digite o e-mail"
+                       required />
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Senha
+                </label>
+
+                <input type="password"
+                       name="senha"
+                       class="form-control"
+                       placeholder="Digite a senha"
+                       required />
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Perfil
+                </label>
+
+                <select name="role"
+                        class="form-control">
+
+                    <option value="">
+                        Selecione um perfil
+                    </option>
+
+                    @foreach (var role in ViewBag.Roles)
+                    {
+                        <option value="@role.Name">
+                            @role.Name
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit"
+                        class="admin-button">
+                    💾 Cadastrar
+                </button>
+
+                <a asp-action="Usuarios"
+                   class="admin-secondary-button">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

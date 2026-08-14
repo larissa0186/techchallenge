@@ -1,0 +1,173 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "Usuários";
+    var rolesUsuario = ViewBag.RolesUsuarios as Dictionary<string, string>;
+}
+
+<div class="admin-container">
+
+    <h1 class="admin-title">
+        👥 Usuários
+    </h1>
+
+    <p class="admin-subtitle">
+        Gerencie os usuários cadastrados no sistema.
+    </p>
+
+    <div class="admin-top">
+
+        <a asp-action="CriarUsuario"
+           class="admin-button">
+            ➕ Novo Usuário
+        </a>
+
+        <a asp-action="Index"
+           class="admin-secondary-button">
+            ← Voltar
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="tabela-card">
+
+        <table class="table tabela-admin">
+
+            <thead>
+                <tr>
+                    <th>E-mail</th>
+                    <th>Perfil</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    foreach (var usuario in Model)
+                    {
+                        string perfil = "Sem Perfil";
+
+                        if (rolesUsuario != null &&
+                            rolesUsuario.ContainsKey(usuario.Id))
+                        {
+                            perfil = rolesUsuario[usuario.Id];
+                        }
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    @usuario.Email
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                @if (perfil == "Admin")
+                                {
+                                    <span class="role-badge admin-role">
+                                        👑 Admin
+                                    </span>
+                                }
+                                else if (perfil == "Professor")
+                                {
+                                    <span class="role-badge professor-role">
+                                        👨‍🏫 Professor
+                                    </span>
+                                }
+                                else if (perfil == "Aluno")
+                                {
+                                    <span class="role-badge aluno-role">
+                                        🎓 Aluno
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="role-badge">
+                                        @perfil
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div class="acoes-usuario">
+
+                                    <a asp-action="EditarUsuario"
+                                       asp-route-id="@usuario.Id"
+                                       class="btn-acao btn-editar">
+                                        ✏️ Editar
+                                    </a>
+
+                                    @if (perfil != "Admin")
+                                    {
+                                        <a asp-action="TornarAdmin"
+                                           asp-route-id="@usuario.Id"
+                                           class="btn-acao btn-admin">
+                                            👑 Admin
+                                        </a>
+                                    }
+
+                                    <form asp-action="ExcluirUsuario"
+                                          asp-route-id="@usuario.Id"
+                                          method="post"
+                                          style="display:inline;">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn-acao btn-excluir"
+                                                onclick="return confirm('Tem certeza que deseja excluir este usuário?');">
+                                            🗑️ Excluir
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center py-5">
+
+                            <div style="font-size:50px;">
+                                👥
+                            </div>
+
+                            <h4>
+                                Nenhum usuário cadastrado
+                            </h4>
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
